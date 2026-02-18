@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Group Order (G01 - Gxx)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-slate-50 text-slate-900">
+    <div class="mx-auto max-w-4xl px-4 py-8">
+      <header class="mb-6">
+        <h1 class="text-2xl font-semibold tracking-tight">ลำดับการนำเสนอของกลุ่ม</h1>
+        <p class="mt-1 text-sm text-slate-600">
+          สร้างกลุ่มแบบรหัส <span class="font-mono text-slate-900">G01, G02, ...</span> แล้วกดสุ่ม เพื่อดูว่ากลุ่มไหนจะนำเสนอเป็นลำดับที่เท่าไหร่
+        </p>
+      </header>
+
+      <main class="grid gap-6 lg:grid-cols-2">
+        <!-- ซ้าย: จัดการกลุ่ม -->
+        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="flex items-center justify-between gap-3">
+            <h2 class="text-base font-semibold">จัดการกลุ่ม</h2>
+            <span
+              id="countBadge"
+              class="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-700 ring-1 ring-slate-200"
+              >0 กลุ่ม</span
+            >
+          </div>
+
+          <p class="mt-2 text-xs text-slate-500">
+            ระบบจะสร้างชื่อกลุ่มให้อัตโนมัติเป็น
+            <span class="font-mono text-slate-900">G01, G02, G03, ...</span>
+          </p>
+
+          <div class="mt-4 flex flex-wrap gap-3">
+            <button
+              id="btnAddGroup"
+              class="rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-black focus:outline-none focus:ring-2 focus:ring-slate-400/60"
+            >
+              เพิ่มกลุ่ม (Gxx)
+            </button>
+            <button
+              id="btnClearGroups"
+              class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-300/60"
+            >
+              ล้างกลุ่มทั้งหมด
+            </button>
+          </div>
+
+          <ul
+            id="groupList"
+            class="mt-4 space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-900"
+          >
+            <li class="text-xs text-slate-400">ยังไม่มีกลุ่ม กดปุ่ม “เพิ่มกลุ่ม (Gxx)”</li>
+          </ul>
+        </section>
+
+        <!-- ขวา: ลำดับการนำเสนอ -->
+        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-semibold">ลำดับการนำเสนอ</h2>
+              <p id="summary" class="mt-1 text-sm text-slate-600">ยังไม่ได้สุ่มลำดับ</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button
+                id="btnShuffle"
+                class="rounded-xl bg-slate-900 px-3 py-2 text-sm font-semibold text-white hover:bg-black focus:outline-none focus:ring-2 focus:ring-slate-400/60"
+                disabled
+              >
+                สุ่มลำดับ
+              </button>
+            </div>
+          </div>
+
+          <ol
+            id="presentationList"
+            class="mt-4 list-decimal space-y-1 rounded-xl border border-slate-200 bg-slate-50 p-3 pl-6 text-sm text-slate-900"
+          >
+            <li class="text-xs text-slate-400">
+              เพิ่มกลุ่มอย่างน้อย 1 กลุ่ม แล้วกดปุ่ม “สุ่มลำดับ”
+            </li>
+          </ol>
+
+          <div class="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-3">
+            <div class="flex items-center justify-between gap-3">
+              <div class="text-sm font-medium">ข้อความสำหรับคัดลอก / แชร์</div>
+              <span id="copyStatus" class="text-xs text-slate-500"></span>
+            </div>
+            <textarea
+              id="copyText"
+              class="mt-2 h-32 w-full resize-y rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-900 focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-300/60"
+              placeholder="เมื่อสุ่มลำดับแล้ว ข้อความสำหรับคัดลอกจะแสดงที่นี่"
+              readonly
+            ></textarea>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <button
+                id="btnCopy"
+                class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-300/60"
+                disabled
+              >
+                คัดลอกผลลัพธ์
+              </button>
+              <button
+                id="btnDownload"
+                class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-300/60"
+                disabled
+              >
+                ดาวน์โหลด .txt
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="mt-8 text-xs text-slate-500">
+        ใช้การสุ่มแบบ Fisher–Yates กับลำดับของชื่อกลุ่ม Gxx
+      </footer>
+    </div>
+
+    <script>
+      const els = {
+        countBadge: document.getElementById("countBadge"),
+        groupList: document.getElementById("groupList"),
+        btnAddGroup: document.getElementById("btnAddGroup"),
+        btnClearGroups: document.getElementById("btnClearGroups"),
+        btnShuffle: document.getElementById("btnShuffle"),
+        presentationList: document.getElementById("presentationList"),
+        summary: document.getElementById("summary"),
+        copyText: document.getElementById("copyText"),
+        copyStatus: document.getElementById("copyStatus"),
+        btnCopy: document.getElementById("btnCopy"),
+        btnDownload: document.getElementById("btnDownload"),
+      };
+
+      let groups = [];
+
+      function fisherYatesShuffle(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      function nextGroupLabel() {
+        const idx = groups.length + 1;
+        return `G${String(idx).padStart(2, "0")}`;
+      }
+
+      function updateCountBadge() {
+        els.countBadge.textContent = `${groups.length} กลุ่ม`;
+      }
+
+      function renderGroupList() {
+        els.groupList.innerHTML = "";
+        if (groups.length === 0) {
+          const li = document.createElement("li");
+          li.className = "text-xs text-slate-500";
+          li.textContent = "ยังไม่มีกลุ่ม กดปุ่ม “เพิ่มกลุ่ม (Gxx)”";
+          els.groupList.appendChild(li);
+          return;
+        }
+
+        groups.forEach((g) => {
+          const li = document.createElement("li");
+          li.className =
+            "flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-950/60 px-3 py-2 text-sm";
+          const name = document.createElement("span");
+          name.className = "font-mono";
+          name.textContent = g;
+          li.appendChild(name);
+          els.groupList.appendChild(li);
+        });
+      }
+
+      function formatCopyText(order) {
+        const lines = [];
+        lines.push("ลำดับการนำเสนอของกลุ่ม");
+        order.forEach((g, idx) => {
+          lines.push(`${idx + 1}. ${g}`);
+        });
+        return lines.join("\n");
+      }
+
+      function renderOrder(order) {
+        els.presentationList.innerHTML = "";
+
+        order.forEach((g) => {
+          const li = document.createElement("li");
+          li.textContent = g;
+          els.presentationList.appendChild(li);
+        });
+
+        els.summary.textContent = `${groups.length} กลุ่ม • สุ่มลำดับการนำเสนอแล้ว`;
+        els.copyText.value = formatCopyText(order);
+        els.btnCopy.disabled = false;
+        els.btnDownload.disabled = false;
+        els.copyStatus.textContent = "";
+      }
+
+      async function copyToClipboard(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      function downloadText(filename, text) {
+        const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      (function init() {
+        updateCountBadge();
+        renderGroupList();
+
+        els.btnAddGroup.addEventListener("click", () => {
+          const label = nextGroupLabel();
+          groups.push(label);
+          updateCountBadge();
+          renderGroupList();
+          els.btnShuffle.disabled = groups.length === 0;
+        });
+
+        els.btnClearGroups.addEventListener("click", () => {
+          groups = [];
+          updateCountBadge();
+          renderGroupList();
+          els.btnShuffle.disabled = true;
+          els.presentationList.innerHTML = "";
+          const li = document.createElement("li");
+          li.className = "text-xs text-slate-500";
+          li.textContent = "เพิ่มกลุ่มอย่างน้อย 1 กลุ่ม แล้วกดปุ่ม “สุ่มลำดับ”";
+          els.presentationList.appendChild(li);
+          els.summary.textContent = "ยังไม่ได้สุ่มลำดับ";
+          els.copyText.value = "";
+          els.btnCopy.disabled = true;
+          els.btnDownload.disabled = true;
+          els.copyStatus.textContent = "";
+        });
+
+        els.btnShuffle.addEventListener("click", () => {
+          if (!groups.length) return;
+          const order = fisherYatesShuffle([...groups]);
+          renderOrder(order);
+        });
+
+        els.btnCopy.addEventListener("click", async () => {
+          const ok = await copyToClipboard(els.copyText.value || "");
+          els.copyStatus.textContent = ok
+            ? "คัดลอกแล้ว"
+            : "คัดลอกไม่สำเร็จ (ลองคัดลอกจากช่องข้อความ)";
+        });
+
+        els.btnDownload.addEventListener("click", () => {
+          const now = new Date();
+          const stamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(
+            2,
+            "0"
+          )}-${String(now.getDate()).padStart(2, "0")}_${String(now.getHours()).padStart(
+            2,
+            "0"
+          )}${String(now.getMinutes()).padStart(2, "0")}`;
+          downloadText(`group-order_${stamp}.txt`, els.copyText.value || "");
+        });
+      })();
+    </script>
+  </body>
+</html>
